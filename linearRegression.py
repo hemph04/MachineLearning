@@ -1,12 +1,11 @@
 import numpy as np
 
-class LRModel:
+class LinRegModel:
     """Linear Regression Model."""
     
     def __init__(self):
         """Create a Linear Regression model instance."""
         self._weights = np.array([])
-        self._hasFitted = False
         self._predictions = np.array([])
     
     def fit(self, X, y):
@@ -36,7 +35,6 @@ class LRModel:
 
         # Solve.
         self._weights = np.linalg.solve(X.T @ X, X.T @ y)
-        self._hasFitted = True
         
     
     def predict(self, X):
@@ -57,19 +55,19 @@ class LRModel:
         self._predictions = X @ self._weights
         return self._predictions
     
-    def score(self, true_values):
+    def score(self, trueValues):
         """
         Score predictions.
         
-        true_values -- true values that belong to most recent predict. 
+        trueValues -- true values that belong to most recent predict. 
         (array-like).
         
         Currently using squared error.
         """
         
-        tot = len(true_values)
+        tot = len(trueValues)
         
-        J = (1 / tot) * np.sum((self._predictions - true_values) ** 2)
+        J = (1 / tot) * np.sum((self._predictions - trueValues) ** 2)
         
         return J
         

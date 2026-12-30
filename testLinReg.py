@@ -1,12 +1,16 @@
-from linearRegression import LRModel
+from linearRegression import LinRegModel
 from data.getData import getAutoMPG
-from matplotlib import pyplot as plt
 import numpy as np
 import pandas as pd
 
 data = getAutoMPG()
 
 data.info()
+
+# Remove rows with missing values:
+
+data = data.dropna(subset=["horsepower"])
+
 manipData = True
 if manipData:
     
@@ -34,9 +38,8 @@ yTrain = trainData["mpg"]
 XTest =  testData.drop(columns=["mpg"])
 yTest = testData["mpg"]
 
-
 # Fit model.
-model = LRModel()
+model = LinRegModel()
 model.fit(XTrain, yTrain)
 
 # Evaluate model.
